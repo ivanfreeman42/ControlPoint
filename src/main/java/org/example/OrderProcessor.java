@@ -1,5 +1,6 @@
 package org.example;
 
+import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public class OrderProcessor extends OrderProcessorTemplate{
@@ -11,8 +12,13 @@ public class OrderProcessor extends OrderProcessorTemplate{
         System.out.println("Validating order");
     }
     @Override
-    void payForOrder(User user, Order order) throws DereferencingException {
-        PayPalPayment.payForOrder(user, order);
+    void payForOrder(User user, Order order) throws DereferencingException, PaymentException {
+        try {
+            PayPalPayment.payForOrder(user, order);
+        }
+        catch (AppException ex) {
+            logger.log(Level.SEVERE, ex.getMessage(), ex);
+        }
         logger.info("Payment successful");
     }
     @Override
